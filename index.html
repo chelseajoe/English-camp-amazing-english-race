@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>The Amazing English Race v4</title>
-<meta name="claude:search" content="A projector app for a classroom station game called The Amazing English Race, with 10 teams rotating through 5 color-coded stations. It has intro slides explaining the game, a rotation timer with adjustable minutes and seconds, a referee whistle, two original music loops (a cheerful lobby groove and a heavy, cinematic race track that speeds up as each rotation runs out), a dramatic winner reveal with drumrolls, spotlights, a podium, a fanfare, confetti cannons, fireworks and balloons, a score entry grid and an animated leaderboard. Drawn in a cozy pastel cartoon style with chunky outlines, rolling hills and clouds, like a game show scoreboard or classroom points tracker.">
+<meta name="claude:search" content="A projector app for a classroom station game called The Amazing English Race, with 10 teams rotating through 5 color-coded stations. It has intro slides explaining the game, a rotation timer with adjustable minutes and seconds, a referee whistle, two original music loops (a cheerful lobby groove and a game-show race track that speeds up as each rotation runs out), a dramatic winner reveal with drumrolls, spotlights, a podium, a fanfare, confetti cannons, fireworks and balloons, a score entry grid and an animated leaderboard. Drawn in a cozy pastel cartoon style with chunky outlines, rolling hills and clouds, like a game show scoreboard or classroom points tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -654,77 +654,30 @@ function crash(t, v = 0.18, dest = musicGain) {
   const g = AC.createGain(); env(g, t, v, 0.003, 1.4);
   n.connect(hp).connect(g).connect(dest); n.start(t); n.stop(t + 1.5);
 }
-/* Race track: dark, cinematic and driving. Harmonic-minor chords, a distorted pumping bass, string ostinato,
-   brass stabs and taiko toms. It starts at 132 BPM and climbs to about 176 BPM, adding layers as the clock runs down. */
-let driveCurve = null;
-function drive() {
-  if (!driveCurve) { const n = 1024; driveCurve = new Float32Array(n); for (let i = 0; i < n; i++) { const x = i / (n - 1) * 2 - 1; driveCurve[i] = Math.tanh(x * 3.2); } }
-  const w = AC.createWaveShaper(); w.curve = driveCurve; w.oversample = "2x"; return w;
-}
-function reese(t, m, len, cutoff, v = 0.22) {
-  const f = AC.createBiquadFilter(), g = AC.createGain(), d = drive();
-  f.type = "lowpass"; f.frequency.setValueAtTime(cutoff * 1.6, t); f.frequency.exponentialRampToValueAtTime(cutoff, t + len);
-  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(v, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + len);
-  [-14, 14].forEach(det => { const o = AC.createOscillator(); o.type = "sawtooth"; o.frequency.value = mtof(m); o.detune.value = det; o.connect(d); o.start(t); o.stop(t + len + 0.05); });
-  d.connect(f).connect(g).connect(musicGain);
-}
-function tom(t, freq, v = 0.6, dest = musicGain) {
-  const o = AC.createOscillator(), g = AC.createGain();
-  o.type = "sine"; o.frequency.setValueAtTime(freq * 1.6, t); o.frequency.exponentialRampToValueAtTime(freq, t + 0.08);
-  env(g, t, v, 0.003, 0.35); o.connect(g).connect(dest); o.start(t); o.stop(t + 0.4);
-  const n = AC.createBufferSource(); n.buffer = noiseBuf; const lp = AC.createBiquadFilter(); lp.type = "lowpass"; lp.frequency.value = 900;
-  const ng = AC.createGain(); env(ng, t, v * 0.25, 0.002, 0.08); n.connect(lp).connect(ng).connect(dest); n.start(t); n.stop(t + 0.12);
-}
-function stab(t, notes, v = 0.07) {
-  const d = drive(), f = AC.createBiquadFilter(), g = AC.createGain();
-  f.type = "lowpass"; f.frequency.setValueAtTime(3800, t); f.frequency.exponentialRampToValueAtTime(900, t + 0.25);
-  env(g, t, v, 0.005, 0.28);
-  notes.forEach(m => [-10, 0, 10].forEach(det => { const o = AC.createOscillator(); o.type = "sawtooth"; o.frequency.value = mtof(m); o.detune.value = det; o.connect(d); o.start(t); o.stop(t + 0.32); }));
-  d.connect(f).connect(g); g.connect(musicGain); if (fx) g.connect(fx.delay);
-}
-function strings(t, m, len, v = 0.05) {
-  const o = AC.createOscillator(), o2 = AC.createOscillator(), f = AC.createBiquadFilter(), g = AC.createGain();
-  o.type = "sawtooth"; o2.type = "sawtooth"; o.frequency.value = mtof(m); o2.frequency.value = mtof(m + 12); o2.detune.value = 7;
-  f.type = "lowpass"; f.frequency.value = 2600; env(g, t, v, 0.006, len);
-  o.connect(f); o2.connect(f); f.connect(g).connect(musicGain); o.start(t); o2.start(t); o.stop(t + len + 0.05); o2.stop(t + len + 0.05);
-}
-function alarm(t, len, v = 0.045) {
-  const o = AC.createOscillator(), g = AC.createGain(), f = AC.createBiquadFilter();
-  o.type = "square"; o.frequency.setValueAtTime(mtof(81), t); o.frequency.setValueAtTime(mtof(80), t + len / 2);
-  f.type = "lowpass"; f.frequency.value = 2400; env(g, t, v, 0.01, len);
-  o.connect(f).connect(g).connect(musicGain); o.start(t); o.stop(t + len + 0.05);
-}
+/* The race track builds with the clock: it starts at 118 BPM with a simple beat, adds layers as time runs down,
+   reaches about 154 BPM near the end, then jumps faster in the last 30 seconds with ticks, risers and drum rolls. */
 const RACE = {
-  chords: [
-    { root: 45, ch: [69, 72, 76], line: [57, 60, 64, 60] },  // A minor
-    { root: 41, ch: [65, 69, 72], line: [53, 57, 60, 57] },  // F
-    { root: 38, ch: [62, 65, 69], line: [50, 53, 57, 53] },  // D minor
-    { root: 40, ch: [64, 68, 71], line: [52, 56, 59, 56] }   // E major (harmonic minor)
-  ],
-  bpm() { return 132 + 32 * music.p + (music.intense ? 8 : 0) + (music.final ? 6 : 0); },
+  chords: [ { root: 45, ch: [69, 72, 76] }, { root: 41, ch: [65, 69, 72] }, { root: 48, ch: [67, 72, 76] }, { root: 40, ch: [68, 71, 76] } ],
+  bpm() { return 118 + 36 * music.p + (music.intense ? 12 : 0) + (music.final ? 8 : 0); },
   step(i, t, sx) {
     const p = music.p, bar = Math.floor(i / 16) % 4, s = i % 16, c = this.chords[bar];
-    // drums
-    if (s % 4 === 0) kick(t, 1);
-    if (p > 0.35 && (s === 10 || s === 14)) kick(t, 0.7);
-    if (s === 4 || s === 12) { snare(t, 0.38); hat(t, 0.08, 0.02); }
-    hat(t, s % 4 === 2 ? 0.14 : 0.06, s % 4 === 2 ? 0.09 : 0.03);
-    if (bar === 3 && s >= 8) { if (s % 2 === 0) tom(t, [220, 196, 165, 147][(s - 8) / 2], 0.55); }
-    if (p > 0.45 && bar === 3 && s >= 12) snare(t, 0.16 + (s - 12) * 0.06);
-    if (music.final) snare(t + sx / 2, 0.1 + 0.15 * (s / 16));
-    if (i % 64 === 0) crash(t, 0.16);
-    // distorted pumping bass on the off-beats
-    if (s % 4 !== 0) reese(t, c.root + (s % 4 === 2 ? 12 : 0), sx * 0.85, 500 + 1600 * p, 0.2);
-    // string ostinato builds in
-    if (p > 0.12) strings(t, c.line[s % 4] + 12, sx * 0.7, 0.03 + 0.03 * p);
-    // brass stabs on syncopated hits
-    if (p > 0.3 && (s === 0 || s === 3 || s === 6 || (p > 0.6 && s === 11))) stab(t, c.ch, 0.05 + 0.04 * p);
-    // high lead arpeggio for the second half
-    if (p > 0.55) lead(t, c.ch[[0, 1, 2, 1][s % 4]] + 12, sx * 0.7, 0.035 + 0.03 * p, "square");
-    if (s === 0 && p > 0.2) pad(t, c.ch, sx * 16, 0.025 + 0.02 * p);
-    // risers and alarms near the end
-    if (p > 0.5 && bar % 2 === 0 && s === 0) sweep(t, sx * 32, 0.06 + 0.05 * p);
-    if (music.intense) { if (s % 4 === 2) tick(t); if (s === 0) sweep(t, sx * 16, 0.12); if (s % 8 === 0) alarm(t, sx * 7); }
+    if (s % 4 === 0) kick(t, 0.9);
+    if (p > 0.5 && s === 14) kick(t, 0.6);
+    if (s === 4 || s === 12) snare(t, 0.3);
+    if (p > 0.4 && bar === 3 && s >= 12) snare(t, 0.14 + (s - 12) * 0.05);
+    if (music.final && s % 2 === 1) snare(t, 0.12 + (s / 16) * 0.12);
+    if (p < 0.25) { if (s % 2 === 0) hat(t, s % 4 === 2 ? 0.1 : 0.05); }
+    else hat(t, s % 4 === 2 ? 0.13 : 0.06);
+    if (p < 0.2) { if (s % 2 === 0) bass(t, c.root + (s % 4 === 2 ? 12 : 0), sx * 1.8, "sawtooth", 0.3, 700); }
+    else bass(t, c.root + (s % 2 ? 12 : 0), sx * 0.9, "sawtooth", 0.3, 700 + 1500 * p);
+    if (p > 0.15 && s === 0) pad(t, c.ch, sx * 16, 0.03 + 0.02 * p);
+    if (p > 0.33) {
+      const arp = [0, 1, 2, 1];
+      lead(t, c.ch[arp[s % 4]] + (p > 0.66 ? 12 : 0) + (s >= 8 && p > 0.8 ? 12 : 0), sx * 0.8, 0.04 + 0.03 * p, "square");
+    }
+    if (i % 64 === 0 && p > 0.5) crash(t, 0.12);
+    if (music.intense && s % 4 === 2) tick(t);
+    if (music.intense && bar % 2 === 0 && s === 0) sweep(t, sx * 32, 0.08 + 0.06 * p);
   }
 };
 const music = { on: false, track: null, step: 0, next: 0, timer: null, intense: false, final: false, p: 0, party: false };
