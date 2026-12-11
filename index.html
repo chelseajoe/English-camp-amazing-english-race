@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>The Amazing English Race v4</title>
-<meta name="claude:search" content="A projector app for a classroom station game called The Amazing English Race, with 10 teams rotating through 5 color-coded stations. It has intro slides explaining the game, a rotation timer with adjustable minutes and seconds, a referee whistle, two original music loops (a cheerful lobby groove and a game-show race track that speeds up as each rotation runs out), a dramatic winner reveal with drumrolls, spotlights, a podium, a fanfare, confetti cannons, fireworks and balloons, a score entry grid and an animated leaderboard. Drawn in a cozy pastel cartoon style with chunky outlines, rolling hills and clouds, like a game show scoreboard or classroom points tracker.">
+<title>The Amazing English Race v5</title>
+<meta name="claude:search" content="A projector app for a classroom station game called The Amazing English Race, with 10 teams rotating through 5 color-coded stations. It has intro slides explaining the game, including an animated team card where checkmarks pop into the circles for finished parts, a rotation timer with adjustable minutes and seconds, a referee whistle, two original music loops (a cheerful lobby groove and a game-show race track that speeds up as each rotation runs out), a dramatic winner reveal with drumrolls, spotlights, a podium, a fanfare, confetti cannons, fireworks and balloons, a score entry grid and an animated leaderboard. Drawn in a cozy pastel cartoon style with chunky outlines, rolling hills and clouds, like a game show scoreboard or classroom points tracker.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;700;800&display=swap" rel="stylesheet">
@@ -127,6 +127,35 @@ h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.05; }
 .steps i { font-style: normal; width: 3.2rem; height: 3.2rem; border-radius: 50%; border: 3px solid var(--outline); display: grid; place-items: center; font-family: var(--display); font-size: 1.5rem; color: #36294d; }
 .intro-time { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; font-weight: 800; font-size: 1.1rem; background: var(--panel-2); border: 3px dashed var(--outline); border-radius: 18px; padding: 10px 14px; align-self: flex-start; }
 .intro-time input { width: 4.2rem; text-align: center; border: 3px solid var(--outline); border-radius: 12px; padding: 6px; background: var(--panel); font-family: var(--display); font-size: 1.2rem; font-weight: 600; }
+.tc-wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) 1fr; gap: 24px; align-items: center; }
+.tc-demo { background: #fffdf8; color: #36294d; border: 3px solid var(--outline); border-radius: 18px; box-shadow: 0 6px 0 var(--outline); overflow: hidden; }
+.tch { display: flex; align-items: center; gap: 12px; padding: 10px 16px; border-bottom: 3px solid #36294d; }
+.tch .tn { font-family: var(--display); font-weight: 700; font-size: 2.6rem; line-height: 0.9; }
+.tch small { display: block; font-weight: 800; color: #6d6187; font-size: 0.8rem; }
+.tch b { font-family: var(--display); font-weight: 700; font-size: 1.15rem; }
+.tcr { display: grid; grid-template-columns: 1.4rem 1fr auto; align-items: center; gap: 10px; padding: 7px 14px 7px 10px; border-bottom: 1.5px dotted #c9c2d8; border-left: 7px solid var(--sc); }
+.tcr:last-of-type { border-bottom: 0; }
+.tcr .o { font-family: var(--display); font-weight: 700; color: var(--sc); }
+.tcr .st b { display: block; font-family: var(--display); font-weight: 700; color: var(--sc); font-size: 1.05rem; line-height: 1.1; }
+.tcr .st { font-weight: 800; font-size: 0.95rem; }
+.circles { display: flex; gap: 8px; }
+.circ { position: relative; width: 3.1rem; height: 3.1rem; border-radius: 50%; border: 2.5px dashed #36294d; background: #fffdf8; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.circ .pn { font-weight: 800; color: #9a92ad; font-size: 0.85rem; transition: opacity 0.2s; }
+.circ svg { position: absolute; inset: -6px; width: calc(100% + 12px); height: calc(100% + 12px); overflow: visible; pointer-events: none; }
+.circ svg path { fill: none; stroke: var(--sc, #23803a); stroke-width: 5.5; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 40; stroke-dashoffset: 40; transition: stroke-dashoffset 0.35s ease-out; }
+.circ.done { border-style: solid; border-color: var(--sc, #23803a); }
+.circ.done .pn { opacity: 0; }
+.circ.done svg path { stroke-dashoffset: 0; }
+.circ.done { animation: checkpop 0.45s cubic-bezier(.3,1.7,.5,1); }
+@keyframes checkpop { 0% { transform: scale(0.7); } 60% { transform: scale(1.18); } 100% { transform: scale(1); } }
+.circ:focus-visible { outline: 4px solid var(--blue-d); outline-offset: 3px; }
+.tcf { display: flex; justify-content: space-between; align-items: center; padding: 10px 16px; border-top: 3px solid #36294d; font-weight: 800; }
+.tcf b { font-family: var(--display); font-size: 1.6rem; }
+.tcf b.bump { animation: checkpop 0.4s cubic-bezier(.3,1.7,.5,1); display: inline-block; }
+.tc-key { display: grid; gap: 14px; }
+.tc-key .k { display: grid; grid-template-columns: 3.4rem 1fr; gap: 14px; align-items: center; background: var(--panel-2); border: 3px solid var(--outline); border-radius: 20px; padding: 12px 16px; font-weight: 800; font-size: clamp(1.05rem, 1.8vw, 1.35rem); }
+.tc-key .k .circ { cursor: default; --sc: #23803a; }
+.tc-key p { margin: 0; font-weight: 800; color: var(--muted); }
 .slide-nav { display: flex; align-items: center; gap: 10px; margin-top: 18px; }
 .dots { display: flex; gap: 8px; margin: 0 auto; }
 .dots button { width: 16px; height: 16px; border-radius: 50%; border: 3px solid var(--outline); background: var(--panel); padding: 0; cursor: pointer; }
@@ -281,7 +310,7 @@ table.grid { border-collapse: separate; border-spacing: 0 8px; width: 100%; min-
 
 
 @media (max-width: 980px) {
-  .game, .title-wrap { grid-template-columns: 1fr; }
+  .game, .title-wrap, .tc-wrap { grid-template-columns: 1fr; }
   .stations-grid, .loop { grid-template-columns: repeat(2, 1fr); }
   .loop .stop::after, .loop .back { display: none; }
   .loop { padding-bottom: 0; }
@@ -296,7 +325,8 @@ table.grid { border-collapse: separate; border-spacing: 0 8px; width: 100%; min-
 }
 @media (prefers-reduced-motion: reduce) {
   .cloud, .slide, .overlay .panel, .ring.low .clock b, .pod.on .crown, .rays, .spots i, .win-title .ltr, .pod.on .who .tbadge, .pod.p1.on .block, .trophy, .win.rolling .pod:not(.on) .block { animation: none !important; }
-  .shake, .flash.go { animation: none !important; }
+  .shake, .flash.go, .circ.done, .tcf b.bump { animation: none !important; }
+  .circ svg path { transition: none; }
   .pod.on { animation: none; }
   .track-bar i, .ring .prog { transition: none; }
 }
@@ -837,23 +867,60 @@ const SLIDES = [
         <div><i style="background:var(--orange)">✍️</i>Finish a part and the teacher signs your team card.</div>
         <div><i style="background:var(--green)">🏆</i>Your points go on the leaderboard. The most points wins!</div>
       </div></div>`,
+  () => `<div class="slide"><span class="kicker">✍️ Step 5</span><h2>Your team card</h2>
+      <div class="tc-wrap">
+        <div class="tc-demo" id="tcDemo">
+          <div class="tch"><span class="tn">3</span><div><small>Team</small><b>The Amazing English Race</b></div></div>
+          ${STATIONS.map(st => `<div class="tcr" style="--sc:${st.deep}"><span class="o">${st.n}</span><span class="st"><b>Station ${st.n}</b>${st.name}</span><span class="circles">${[1, 2, 3].map(pt => `<button type="button" class="circ" data-cs="${st.n}" data-cp="${pt}" aria-pressed="false" aria-label="Station ${st.n} part ${pt}"><span class="pn">${pt}</span><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 21 l7 7 L31 12"/></svg></button>`).join("")}</span></div>`).join("")}
+          <div class="tcf"><span>Total checks</span><span><b id="tcTotal">0</b> out of 15</span></div>
+        </div>
+        <div class="tc-key">
+          <div class="k"><span class="circ done" aria-hidden="true"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M10 21 l7 7 L31 12"/></svg></span>Part finished: the teacher signs that circle.</div>
+          <div class="k"><span class="circ" aria-hidden="true"><span class="pn">?</span></span>Part not finished: the circle stays empty.</div>
+          <p>Each check is one point. Tap a circle to try it!</p>
+          <div><button class="btn small" type="button" id="tcReplay">↺ Play again</button></div>
+        </div>
+      </div></div>`,
   () => `<div class="slide" style="text-align:center;align-items:center">
       <span class="kicker">🚀 Ready?</span><h1>On your marks…</h1>
       <p class="lead">Find your team, go to your first station, and wait for the whistle.</p>
       <div class="row"><a class="btn go" href="#game" id="goRace" style="font-size:1.6rem;text-decoration:none">Start the race! 📣</a></div></div>`
 ];
 let slideIdx = 0;
+const TC_PATTERN = [[1, 1], [1, 2], [1, 3], [2, 1], [2, 2], [3, 1], [4, 1], [4, 2], [4, 3], [5, 1], [5, 2]];
+let tcToken = 0;
+function tcCount() {
+  const n = document.querySelectorAll("#tcDemo .circ.done").length, el = $("tcTotal");
+  if (!el) return; el.textContent = n; el.classList.remove("bump"); void el.offsetWidth; el.classList.add("bump");
+}
+function tcSet(btn, on) { btn.classList.toggle("done", on); btn.setAttribute("aria-pressed", String(on)); }
+async function tcPlay() {
+  const my = ++tcToken;
+  document.querySelectorAll("#tcDemo .circ").forEach(b => tcSet(b, false)); tcCount();
+  await sleep(500);
+  for (const [st, pt] of TC_PATTERN) {
+    if (my !== tcToken || !$("tcDemo")) return;
+    const b = document.querySelector(`#tcDemo .circ[data-cs="${st}"][data-cp="${pt}"]`);
+    if (b) { tcSet(b, true); tcCount(); if (AC) beep(1300 + pt * 160, 0.07, 0.06); }
+    await sleep(matchMedia("(prefers-reduced-motion: reduce)").matches ? 60 : 380);
+  }
+}
 function renderSlide() {
   $("slide").innerHTML = SLIDES[slideIdx]();
   $("dots").innerHTML = SLIDES.map((_, i) => `<button type="button" aria-label="Slide ${i + 1}" ${i === slideIdx ? 'aria-current="true"' : ""} data-dot="${i}"></button>`).join("");
   $("prevSlide").disabled = slideIdx === 0;
   $("nextSlide").hidden = slideIdx === SLIDES.length - 1;
+  tcToken++;
+  if ($("tcDemo")) tcPlay();
 }
 $("prevSlide").addEventListener("click", () => { if (slideIdx > 0) { slideIdx--; renderSlide(); } });
 $("nextSlide").addEventListener("click", () => { if (slideIdx < SLIDES.length - 1) { slideIdx++; renderSlide(); } });
 $("dots").addEventListener("click", e => { const d = e.target.closest("[data-dot]"); if (d) { slideIdx = +d.dataset.dot; renderSlide(); } });
 document.addEventListener("click", e => { if (e.target.closest("#goRace")) whistle(true); });
 $("slide").addEventListener("click", e => {
+  const c = e.target.closest("#tcDemo .circ");
+  if (c) { tcToken++; tcSet(c, !c.classList.contains("done")); tcCount(); if (c.classList.contains("done")) { audio(); beep(1500, 0.07, 0.06); } return; }
+  if (e.target.id === "tcReplay") { tcPlay(); return; }
   if (e.target.id !== "introSet") return;
   setDuration($("introMin").value, $("introSec").value);
   renderSlide();
